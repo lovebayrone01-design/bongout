@@ -1,0 +1,112 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-display: "Playfair Display", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+
+  --color-obsidian: #070709;
+  --color-surface: #0e0e12;
+  --color-surface-elevated: #15151b;
+  --color-surface-hover: #1b1b22;
+  --color-rouge: #c81e2b;
+  --color-rouge-hover: #df2937;
+  --color-rouge-soft: #991b25;
+  --color-gold: #c9a24b;
+  --color-gold-light: #e2c275;
+  --color-ink: #f5f5f7;
+  --color-ink-muted: #a1a1aa;
+  --color-ink-subtle: #71717a;
+}
+
+:root {
+  color-scheme: dark;
+  --border-hairline: rgba(255, 255, 255, 0.08);
+  --border-gold: rgba(201, 162, 75, 0.28);
+}
+
+html,
+body,
+#root {
+  min-height: 100%;
+  background-color: #070709;
+  color: #f5f5f7;
+  font-family: var(--font-sans);
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+@keyframes rr-logo-reveal {
+  0% {
+    opacity: 0;
+    transform: scale(0.92);
+    filter: brightness(0.75);
+  }
+  18% {
+    opacity: 1;
+    transform: scale(1);
+    filter: brightness(1);
+  }
+  88% {
+    opacity: 1;
+    transform: scale(1.025);
+    filter: brightness(1.04);
+  }
+  100% {
+    opacity: 0.96;
+    transform: scale(1.035);
+    filter: brightness(1.02);
+  }
+}
+
+@keyframes rr-glow-breathe {
+  0%, 100% {
+    opacity: 0.32;
+    transform: scale(0.96);
+  }
+  50% {
+    opacity: 0.56;
+    transform: scale(1.06);
+  }
+}
+
+@keyframes rr-fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-rr-logo {
+  animation: rr-logo-reveal 10s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-rr-glow {
+  animation: rr-glow-breathe 4.5s ease-in-out infinite;
+}
+
+.animate-rr-fade {
+  animation: rr-fade-in 260ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-rr-logo,
+  .animate-rr-glow,
+  .animate-rr-fade {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
+

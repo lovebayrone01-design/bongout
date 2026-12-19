@@ -1,0 +1,6 @@
+{
+  "name": "RESTAURANT ROUGE",
+  "description": "Logiciel professionnel de gestion d'entreprise pour RESTAURANT ROUGE — authentification sécurisée, rôles granulaires, PostgreSQL et mode hors ligne PWA.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
